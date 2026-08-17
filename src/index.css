@@ -1,0 +1,194 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-right: env(safe-area-inset-right, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-left: env(safe-area-inset-left, 0px);
+  }
+
+  html {
+    /* Prevent unwanted pull-to-refresh / bounce in web apps when scrolling inside containers */
+    overscroll-behavior-y: none;
+    -webkit-text-size-adjust: 100%;
+    touch-action: manipulation;
+  }
+
+  body {
+    @apply bg-[#f4f7f4] text-slate-800 antialiased font-sans overflow-x-hidden;
+    color-scheme: light;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    padding-left: var(--safe-left);
+    padding-right: var(--safe-right);
+  }
+
+  /* Interactive Elements Touch Optimization */
+  button, a, input, select, textarea {
+    touch-action: manipulation;
+  }
+}
+
+/* =========================================================================
+   Mobile-First Safe Area Inset Classes (iPhone Notch, Dynamic Island, Home Bar)
+   ========================================================================= */
+
+.pt-safe {
+  padding-top: max(0.75rem, env(safe-area-inset-top, 0.75rem));
+}
+
+.pb-safe {
+  padding-bottom: max(0.85rem, env(safe-area-inset-bottom, 0.85rem));
+}
+
+.pl-safe {
+  padding-left: max(0.75rem, env(safe-area-inset-left, 0.75rem));
+}
+
+.pr-safe {
+  padding-right: max(0.75rem, env(safe-area-inset-right, 0.75rem));
+}
+
+.p-safe {
+  padding-top: max(0.75rem, env(safe-area-inset-top, 0.75rem));
+  padding-bottom: max(0.85rem, env(safe-area-inset-bottom, 0.85rem));
+  padding-left: max(0.75rem, env(safe-area-inset-left, 0.75rem));
+  padding-right: max(0.75rem, env(safe-area-inset-right, 0.75rem));
+}
+
+/* Top Sticky Header Notch Accommodation */
+#main-navbar-header {
+  padding-top: max(0.35rem, env(safe-area-inset-top, 0px));
+}
+
+/* Bottom Navigation Bar Safe Area & Touch Ergonomics */
+#bottom-mobile-navbar {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0.75rem));
+}
+
+#bottom-mobile-navbar button {
+  min-height: 48px;
+  touch-action: manipulation;
+}
+
+/* =========================================================================
+   Modal Safe-Area & Notch Handling
+   ========================================================================= */
+
+/* Backdrop overlay with safe area margins to prevent content clipping */
+div[id$="-modal-backdrop"],
+.modal-backdrop-safe {
+  padding-top: max(0.75rem, env(safe-area-inset-top, 0.75rem));
+  padding-bottom: max(1rem, env(safe-area-inset-bottom, 1rem));
+  padding-left: max(0.75rem, env(safe-area-inset-left, 0.75rem));
+  padding-right: max(0.75rem, env(safe-area-inset-right, 0.75rem));
+  overscroll-behavior: contain;
+}
+
+/* Modal internal cards height calculations for small mobile viewports */
+div[id$="-modal-card"],
+.modal-card-safe {
+  max-height: min(92vh, calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 1.5rem));
+}
+
+/* Smooth Touch Scrolling inside Modal & Container Bodies */
+.modal-scroll-area,
+div[id$="-modal-card"] .overflow-y-auto {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+}
+
+/* =========================================================================
+   Horizontal Scroll Toolbars (Touch Velocity & Momentum)
+   ========================================================================= */
+
+.touch-scroll-x {
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
+}
+
+/* Custom Clean Nature Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f0fdf4;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #a7f3d0;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #059669;
+}
+
+/* Hide scrollbar utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* Medical Organic Pattern Background */
+.medical-grid-bg {
+  background-size: 24px 24px;
+  background-image: 
+    linear-gradient(to right, rgba(5, 150, 105, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(5, 150, 105, 0.04) 1px, transparent 1px);
+}
+
+/* Pulse Glow Effects for Emergency Levels */
+@keyframes pulse-emergency {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.6);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(220, 38, 38, 0);
+  }
+}
+
+.animate-pulse-emergency {
+  animation: pulse-emergency 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse-urgent {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(234, 88, 12, 0.6);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(234, 88, 12, 0);
+  }
+}
+
+.animate-pulse-urgent {
+  animation: pulse-urgent 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Radar scan animation for camera & fauna scanner */
+@keyframes radar-sweep {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(250%);
+    opacity: 0;
+  }
+}
+
+.animate-radar-sweep {
+  animation: radar-sweep 2.4s ease-in-out infinite;
+}
+

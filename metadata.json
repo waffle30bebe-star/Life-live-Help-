@@ -1,0 +1,6 @@
+{
+  "name": "Life Live Help",
+  "description": "Aplicación PWA móvil de asistencia médica, triaje visual de heridas y picaduras de fauna con IA, cuestionario dinámico, primeros auxilios, exportación a PDF y panel de administración.",
+  "requestFramePermissions": ["camera", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

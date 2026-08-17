@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#064e3b" />
+      <stop offset="50%" stop-color="#047857" />
+      <stop offset="100%" stop-color="#065f46" />
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.35" />
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="110" fill="url(#bgGrad)" />
+  <g filter="url(#shadow)" transform="translate(106, 106)">
+    <!-- Medical Cross -->
+    <path d="M110 20 C110 9, 119 0, 130 0 L170 0 C181 0, 190 9, 190 20 L190 110 L280 110 C291 110, 300 119, 300 130 L300 170 C300 181, 291 190, 280 190 L190 190 L190 280 C190 291, 181 300, 170 300 L130 300 C119 300, 110 291, 110 280 L110 190 L20 190 C9 190, 0 181, 0 170 L0 130 C0 119, 9 110, 20 110 L110 110 Z" fill="#ffffff" />
+    <!-- Pulse Line in Heart Center -->
+    <path d="M40 150 L100 150 L125 90 L155 210 L180 120 L200 170 L220 150 L260 150" fill="none" stroke="#ef4444" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+</svg>
